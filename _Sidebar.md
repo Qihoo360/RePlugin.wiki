@@ -2,7 +2,7 @@
 ### 使用RePlugin插件化框架
 * [[快速上手]]
 * [[详细教程]]
-* [[示例代码]]
+* [示例代码](https://github.com/Qihoo360/RePlugin/blob/master/replugin-sample)
 * [[高级话题]]
 * [[发行注记]]
 ### 有问题？
