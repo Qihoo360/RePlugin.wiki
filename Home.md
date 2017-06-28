@@ -19,7 +19,7 @@ RePlugin是一套完整的、稳定的、适合全面使用的，占坑类插件
 
 看似用法简单、易于理解的RePlugin的背后，却有着复杂的技术积累，经历了多年的严酷考验。
 
-这里有一篇InfoQ的专栏文章，[请点击这里了解《全面插件化——RePlugin的使命》]()。
+这里有一篇发表至“移动开发前线”的专栏文章，[请点击这里了解《全面插件化——RePlugin的使命》](https://mp.weixin.qq.com/s?__biz=MzA3ODg4MDk0Ng==&mid=2651113434&idx=1&sn=99a473c6fad2f7b366b2cba2afb96f7a&chksm=844c6e07b33be7112222c0d78be23979912f12d6c99ad2c7bfac766e67e4be4619709f170b09&mpshare=1&scene=1&srcid=0628gRj4w4sW8cxYupnu3TXk#rd)。
 
 除此之外，我们还特别针对RePlugin做了一些原理剖析，在此您可以了解到具体实现原理和技术细节，甚至“为什么要这么做”，而不是“那样做”，我们当初是怎么想的，等等。
 
