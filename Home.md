@@ -8,6 +8,25 @@ RePlugin是一套完整的、稳定的、适合全面使用的，占坑类插件
 * **占坑类**：以稳定为前提的Manifest占坑思路
 * **插件化方案**：基于Android原生API和语言来开发，充分利用原生特性
 
+## 最牛的效果是什么样的？
+
+我们曾在GMTC上展示，RePlugin是可以跑起来“桌面”插件的：
+
+<p align="center">
+  <a href="https://github.com/Qihoo360/RePlugin/wiki">
+    <img alt="RePlugin Framework" src="https://github.com/Qihoo360/RePlugin/wiki/img/LauncherPlugin.jpg" height="500" />
+  </a>
+</p>
+
+仅从这张图可以看到：
+
+* 支持桌面所有特性
+* 完美支持TaskAffinity（卫士、桌面和美化手机，在不同的Task里）
+* 完美支持多进程坑位（“美化手机”为单独的进程，因为耗资源）
+* 各Activity的标题和Logo可以自定义
+
+换言之，和单品的效果几乎一样。
+
 ## 接下来你要做的
 
 * 心动了吗？让我们[[开始插件化之旅|快速上手]]吧！
