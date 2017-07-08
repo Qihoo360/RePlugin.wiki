@@ -14,7 +14,9 @@ RePlugin是一套完整的、稳定的、适合全面使用的，占坑类插件
 * 很好奇？那就看看[[我们的原理|高级话题]]吧！
 * 需要更多理由才能使用？这里是[使用RePlugin的APP](https://github.com/Qihoo360/RePlugin/blob/master/README_CN.md#已接入replugin的应用)
 * 想要直接使用？查看[[API文档]]
-* 想了解都有哪些大神为RePlugin做出了杰出贡献？请看这里——[[《RePlugin 金牌贡献榜》|金牌贡献者]]（正在建设，敬请期待）
+* 有哪些大神为RePlugin做出杰出贡献？[[《RePlugin 金牌贡献榜》|金牌贡献者]]为您揭晓！
+
+（此部分正在建设，敬请期待）
 
 ## 我们是怎么实现的
 
