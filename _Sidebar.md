@@ -10,7 +10,7 @@
 * [[提出Issue]]
 * 关注[[RePlugin微信公众号]]
 ### 拥抱RePlugin
-* [[使用RePlugin的APP]]
+* [使用RePlugin的APP](https://github.com/Qihoo360/RePlugin/blob/master/README_CN.md#已接入replugin的应用)
 * [[参考信息]]
 ### 帮助RePlugin
 * [[贡献力量]]
