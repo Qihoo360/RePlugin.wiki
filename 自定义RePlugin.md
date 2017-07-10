@@ -67,11 +67,11 @@ public class SampleApplication extends RePluginApplication {
 通过覆写 **RePluginCallbacks.onPluginNotExistsForActivity()** 方法，当插件"没有安装"时触发此逻辑，可打开您的"下载对话框"并开始下载。其中"intent"需传递到"对话框"内，这样可在下载完成后，打开这个插件的Activity。
 
 ```java
-        @Override
-        public boolean onPluginNotExistsForActivity(Context context, String plugin, Intent intent, int process) {
-			...
-            return super.onPluginNotExistsForActivity(context, plugin, intent, process);
-        }
+@Override
+public boolean onPluginNotExistsForActivity(Context context, String plugin, Intent intent, int process) {
+    ...
+    return super.onPluginNotExistsForActivity(context, plugin, intent, process);
+}
 ```
 
 ### 开启“插件类不存在时读取宿主”功能
@@ -89,9 +89,9 @@ RePlugin默认不鼓励大家使用此功能（具体原因参见FAQ的说明）
 RePluginEventCallbacks就是为此需求而设计。请详见JavaDoc以及Sample中所述，这里只展示最常用的“插件安装失败”的示例。
 
 ```java
-        @Override
-        public void onInstallPluginFailed(String path, InstallResult code) {
-			QDasStats.reportFail(xxx);
-            super.onInstallPluginFailed(path, code);
-        }
+@Override
+public void onInstallPluginFailed(String path, InstallResult code) {
+    QDasStats.reportFail(xxx);
+    super.onInstallPluginFailed(path, code);
+}
 ```
