@@ -19,7 +19,7 @@ https://github.com/Qihoo360/RePlugin/wiki
 
 ## RePlugin 主要疑惑解答
 
-#### Q：您们的项目支持“插件使用一套基础库（如network、logger等）”吗？
+### Q：您们的项目支持“插件使用一套基础库（如network、logger等）”吗？
 **A：如果是Jar包（不含资源）的话是完全支持的，虽然我们不鼓励这样做（2013年用到了很多坑，见后）**。请参见Sample代码中的Fragment示例。
 
 此外，出于对“极致稳定”的追求，**我们和市面上大部分“共享ClassLoader”方案有所不同**，具体表现在：
@@ -52,9 +52,9 @@ https://github.com/Qihoo360/RePlugin/wiki
 
 回答人：@张炅轩
 
-#### Q：您们的项目支持“插件直接使用公共资源（或AAR）的方案”吗？
+### Q：您们的项目支持“插件直接使用公共资源（或AAR）的方案”吗？
 
-**A：我们支持插件间，插件和宿主间的资源交互，但不支持（也不打算支持，2013年踩了无数坑，后述）“直接使用资源”的方式。**即便支持这一特性会减少改动量。
+**A：我们支持插件间，插件和宿主间的资源交互**，但不支持（也不打算支持，2013年踩了无数坑，后述）“直接使用资源”的方式。即便支持这一特性会减少改动量。
 
 那么，我们非常推荐的做法是：
 
@@ -94,7 +94,7 @@ https://github.com/Qihoo360/RePlugin/wiki
 
 ## RePlugin 接入和类库开发解惑
 
-#### Q：为什么我的插件时出现：Caused by: java.lang.IllegalStateException: You need to use a Theme.AppCompat theme (or descendant) with this activity.
+### Q：为什么我的插件时出现：Caused by: java.lang.IllegalStateException: You need to use a Theme.AppCompat theme (or descendant) with this activity.
 **A：有两种方法如下：**
 * 在Mainifest中将主题定义到Activity上。这样可以应用到插件本身的样式[推荐]
 
@@ -110,7 +110,7 @@ https://github.com/Qihoo360/RePlugin/wiki
 
 回答人：@Coder
 
-#### Q：Clone了项目后如何使用本地的Gradle插件而不是使用jcenter托管的呢
+### Q：Clone了项目后如何使用本地的Gradle插件而不是使用jcenter托管的呢
 **A：需要遵循这两个步骤：**
 1. 首先你需要将host-gradle/plugin-gradle打开然后执行publishToMavenLocal来进行将你需要使用的插件发布到Maven本地仓库中
 2. 在你需要使用本地插件的项目根目录的build.gradle加入如下配置
@@ -123,7 +123,7 @@ https://github.com/Qihoo360/RePlugin/wiki
 
 ## RePlugin 插件管理解惑
 
-#### Q：内置插件可否按需选择是否默认加载呢？
+### Q：内置插件可否按需选择是否默认加载呢？
 **A：只要放入了assets/plugins中的*.jar是不支持按需加载的**，如果你真的需要按需加载的话也是可以如下操作的：
 1. 将你需要按需加载的插件放入assets的其它目录中这样gradle就不会生成相关的内置插件信息
 2. 释放你的插件到一个磁盘目录
@@ -131,7 +131,7 @@ https://github.com/Qihoo360/RePlugin/wiki
 
 回答人：@Coder
 
-#### Q：插件怎么与宿主之间代码共享
+### Q：插件怎么与宿主之间代码共享
 A：由于独立ClassLoader的原因，本身是不支持不同ClassLoader之间共享代码的，但是RePlugin还是以另一种方式提供了这种可能，但也有一些限制
 
 先说限制：
@@ -144,14 +144,14 @@ A：由于独立ClassLoader的原因，本身是不支持不同ClassLoader之间
 
 回答人：@Coder
 
-#### Q : 如何监听安装事件
+### Q : 如何监听安装事件
 **A : 如图。也可参考最新的Sample工程。**
 
 ![EventCallbacks](https://qqadapt.qpic.cn/txdocpic/0/0c6025a6ada89d4af6bdfa20a9910399/0)
 
 回答人 : @志鹏-深圳
 
-#### Q : 如何判断插件的各种 Activity 被成功替换成 PluginXXXActivity
+### Q : 如何判断插件的各种 Activity 被成功替换成 PluginXXXActivity
 **A : 如图~**
 
 ![EventCallbacks](https://qqadapt.qpic.cn/txdocpic/0/0e977730fa1eefd11edcd108e0dfef92/0)
@@ -159,3 +159,7 @@ A：由于独立ClassLoader的原因，本身是不支持不同ClassLoader之间
 在继承AppCompatActivity的类中打印父类名，如果替换成功，上图会显示 PluginAppCompatActivity。这算是一个小技巧，更多的可以查看 Gradle Console的输出日志。
 
 回答人 : @志鹏-深圳
+
+## 已经不再出现的问题
+
+随着时间的推移，有些FAQ已经不再适用。以下仅供您参考（暂无）。
