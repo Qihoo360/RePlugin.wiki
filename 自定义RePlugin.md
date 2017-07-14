@@ -22,15 +22,23 @@ public class SampleApplication extends RePluginApplication {
     }
 ```
 
-所有RePlugin的自定义内容都在RePluginConfig里
+如果您是“非继承式”，则需要在调用 RePlugin.App.attachBaseContext() 的地方，传递RePluginConfig即可。具体做法如下：
+
+```java
+RePluginConfig c = new RePluginConfig();
+...
+RePlugin.App.attachBaseContext(context, c);
+```
+
+> 注意：RePluginConfig中的东西是“只允许写一次的”。一旦在上述两个地方设置了RePluginConfig之后，则其内变量**不允许再修改**，其表现为调用所有set方法均失效，提示“rpc.cam: do not modify”错误。
 
 ### 设置Callbacks
 
 Callbacks（含EventCallbacks）都存在RePluginConfig内，设置方法：
-* RePluginConfig.setCallbacks
-* RePluginConfig.setEventCallbacks
+* RePluginConfig.setCallbacks()
+* RePluginConfig.setEventCallbacks()
 
-除此之外，针对RePluginCallbacks，我们还提供了一套更便捷的设置方式，同样，可以继承RePluginApplication中的createCallbacks方法，并让其继承**DefaultRePluginCallbacks**，如下：
+除此之外，针对RePluginCallbacks，我们还提供了一套更便捷的设置方式，同样，可以继承RePluginApplication中的createCallbacks方法，并让其继承**RePluginCallbacks**，如下：
 
 ```java
 public class SampleApplication extends RePluginApplication {
@@ -39,7 +47,7 @@ public class SampleApplication extends RePluginApplication {
         return new HostCallbacks(this);
     }
     
-    private class HostCallbacks extends DefaultRePluginCallbacks {
+    private class HostCallbacks extends RePluginCallbacks {
         private HostCallbacks(Context context) {
             super(context);
         }
@@ -49,8 +57,6 @@ public class SampleApplication extends RePluginApplication {
 ```
 
 只需createCallbacks即可，无需配置RePluginConfig，其RePluginApplication类内部会做相应的处理。
-
-为什么会有DefaultRePluginCallbacks呢？RePluginCallbacks是一个Interface，而DefaultRePluginCallbacks是一个标准类。绝大多数情况下继承Default那个就足够了，但如果自定义的内容非常多，则可以尝试实现RePluginCallbacks接口，实现完全的自定义。
 
 ## 常见的自定义行为
 
