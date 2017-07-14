@@ -4,6 +4,8 @@
 * [示例代码](https://github.com/Qihoo360/RePlugin/blob/master/replugin-sample)
 * [[高级话题]]
 * [[发行版本]]
+* [[宿主调试]]
+* [[插件调试]]
 ### 有问题？
 * 阅读[[FAQ]]
 * [[提出Issue]]
