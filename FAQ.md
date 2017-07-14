@@ -14,7 +14,7 @@ https://github.com/Qihoo360/RePlugin/wiki
 **A：xxx**
 [Detail]
 
-回答人：@xxx （GitHub上的帐号信息，或QQ昵称）
+回答者：@xxx （GitHub上的帐号信息，或QQ昵称）
 ```
 
 ## RePlugin 主要疑惑解答
@@ -50,7 +50,7 @@ https://github.com/Qihoo360/RePlugin/wiki
 > 
 > 当然，和“共享资源”方案不同的是，代码共享方案不涉及到“ROM适配”情况，所以，在Hook点上稳定性还是可以的。现在Sample上已经提供了Fragment的方案（感谢 @Coder提供），欢迎大家参考。
 
-回答人：@张炅轩
+回答者：@张炅轩
 
 ### Q：您们的项目支持“插件直接使用公共资源（或AAR）的方案”吗？
 
@@ -90,15 +90,36 @@ https://github.com/Qihoo360/RePlugin/wiki
 
 不同于“共享代码”方案，**RePlugin是不会计划支持直接使用资源的方案，我们不想修改RePlugin的主打说明和宗旨，我们要做的，就是极致稳定，与众不同**（1 Hook点，0 Binder Hook，无需厂商适配）。但请放心，我们会尽可能提供方便的办法，让开发者们可以“调用一些API”即可获取插件的资源，相对来讲，稳定又比较方便。
 
-回答人：@张炅轩
+回答者：@张炅轩
+
+### Q：您们和360之前发的DroidPlugin的主要区别是什么？
+A：这个问题问得很好。很多人都有这个疑惑——“*为什么你们360要开发两套不同的插件化框架呢*”？
+
+其实归根结底，最根本的区别是——**目标的不同**：
+
+* DroidPlugin主要解决的是各个独立功能拼装在一起，能够快速发布，其间不需要有任何的交互。**目前市面上的一些双开应用，和DroidPlugin的思路有共同之处**。当然了，要做到完整的双开，则仍需要大量的修改，如Native Hook等。
+
+* RePlugin解决的是各个功能模块能独立升级，又能需要和宿主、插件之间有一定交互和耦合。
+
+此外，从技术层面上，其最核心的区别就一个：**Hook点的多少**。
+
+* DroidPlugin可以做到**让APK“直接运行在主程序”中**，无需任何额外修改。但需要Hook大量的API（包括AMS、PackageManager等），在适配上需要做大量的工作。
+
+* RePlugin只Hook了ClassLoader，所以**极为稳定**，且同样**支持绝大多数单品的特性**，但需要插件做“少许修改”。好在作为插件开发者而言无需过于关心，因为通过“动态编译方案”，开发者可做到“无需开发者修改Java Code，即可运行在主程序中”的效果。
+
+可以肯定的是，**DroidPlugin也是一款业界公认的，优秀的免安装插件方案**。我相信，随着时间的推移，RePlugin和DroidPlugin会分别在各自领域（全面插件化 & 应用免安装）打造出属于自己的一番天地。
+
+回答者：@张炅轩
 
 ## RePlugin 接入和类库开发解惑
 
-### Q：为什么我的插件时出现：Caused by: java.lang.IllegalStateException: You need to use a Theme.AppCompat theme (or descendant) with this activity.
+### Q：java.lang.IllegalStateException: You need to use a Theme.AppCompat theme (or descendant) with this activity.
 **A：有两种方法如下：**
 * 在Mainifest中将主题定义到Activity上。这样可以应用到插件本身的样式[推荐]
 
-> 改了之后一定要删除宿主应用重新安装哟(因为很可能缓存原因让你还以为有问题)。近期版本将解决“同版本覆盖”问题。
+> 改了之后一定要删除宿主应用重新安装哟(因为很可能缓存原因让你还以为有问题)。~~~近期版本将解决“同版本覆盖”问题。~~~
+> 
+> 注：RePlugin 2.1.5版本已解决“同版本覆盖”问题，欢迎试用。
 
 *  在宿主的build.gradle中加入
 ```groovy
@@ -108,7 +129,17 @@ https://github.com/Qihoo360/RePlugin/wiki
 ```
 ***注意一定要清空缓存 直接删除module下面的build文件夹***
 
-回答人：@Coder
+回答者：@Coder
+
+### Q: java.lang.ClassNotFoundException: Didn't find class "xxx.loader.p.ProviderN1"
+
+**A：通常遇到这个问题是因为没有在主程序的AndroidManifest.xml中声明Application**，或在Application中没有调用RePlugin.App.attachBaseContext等方法导致。
+
+请严格按照“[主程序接入指南](https://github.com/Qihoo360/RePlugin/wiki/%E4%B8%BB%E7%A8%8B%E5%BA%8F%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97)”所述来完成接入，一共只有三个步骤，非常简单。同时，请关闭Instant Run防止出现未知问题（正在兼容）。
+
+当然，如果在严格按照接入文档后，仍出现这个问题（这种情况非常罕见），请向我们提交Issue。Issue中应包括：完整的Logcat信息（含崩溃前后上下文）、手机型号、ROM版本、Android版本等。感谢您的理解。
+
+回答者：@张炅轩
 
 ### Q：Clone了项目后如何使用本地的Gradle插件而不是使用jcenter托管的呢
 **A：需要遵循这两个步骤：**
@@ -119,7 +150,7 @@ https://github.com/Qihoo360/RePlugin/wiki
 
 如果这样操作之后还是没有能使用到本地的插件则需要检查在你相应gradle工程中的版本配置是否与你使用的一致，参考文章 ：http://note.youdao.com/share/?id=61c0f27494c5a466a40642829da2938c&type=note#/
 
-回答人：@Coder
+回答者：@Coder
 
 ## RePlugin 插件管理解惑
 
@@ -129,27 +160,20 @@ https://github.com/Qihoo360/RePlugin/wiki
 2. 释放你的插件到一个磁盘目录
 3. 调用Replugin.install(path)方法来进行安装调用即可实现
 
-回答人：@Coder
+回答者：@Coder
 
-### Q：插件怎么与宿主之间代码共享
-A：由于独立ClassLoader的原因，本身是不支持不同ClassLoader之间共享代码的，但是RePlugin还是以另一种方式提供了这种可能，但也有一些限制
+### Q：您们是否支持DataBinding？
 
-先说限制：
-* 插件中不能有与宿主相同的类(Android系统的除外，但是Support包不算)
+A：支持。我们有几个插件在用。除此之外，我们的Sample工程，其Demo2就是用DataBinding做的。您们可以体验一下。
 
-再说实现方式：
-1. 宿主中有相应的实现代码将其制作为jar
-2. 在插件中以provided的方式依赖这个jar（目的是为了骗过编译器）
-3. 在宿中打开UseHostClassIfNotFound
-
-回答人：@Coder
+回答者：@张炅轩
 
 ### Q : 如何监听安装事件
 **A : 如图。也可参考最新的Sample工程。**
 
 ![EventCallbacks](https://qqadapt.qpic.cn/txdocpic/0/0c6025a6ada89d4af6bdfa20a9910399/0)
 
-回答人 : @志鹏-深圳
+回答者 : @志鹏-深圳
 
 ### Q : 如何判断插件的各种 Activity 被成功替换成 PluginXXXActivity
 **A : 如图~**
@@ -158,8 +182,24 @@ A：由于独立ClassLoader的原因，本身是不支持不同ClassLoader之间
 
 在继承AppCompatActivity的类中打印父类名，如果替换成功，上图会显示 PluginAppCompatActivity。这算是一个小技巧，更多的可以查看 Gradle Console的输出日志。
 
-回答人 : @志鹏-深圳
+回答者 : @志鹏-深圳
 
 ## 已经不再出现的问题
 
-随着时间的推移，有些FAQ已经不再适用。以下仅供您参考（暂无）。
+随着时间的推移，有些FAQ已经不再适用，或已有更详细的描述。以下仅供您参考。
+
+### Q：插件怎么与宿主之间代码共享
+A：由于独立ClassLoader的原因，本身是不支持不同ClassLoader之间共享代码的，但是RePlugin还是以另一种方式提供了这种可能，但也有一些限制
+
+~~先说限制：~~
+
+* ~~插件中不能有与宿主相同的类(Android系统的除外，但是Support包不算)~~
+
+> 注：插件和宿主应该可以有相同的类。只不过遵循“先插件后宿主”。RePlugin中的的replugin-plugin-lib和replugin-host-lib中有很多类，其包名和类名都相同（例如RePlugin类），目前没遇到问题。
+
+再说实现方式：
+1. 宿主中有相应的实现代码将其制作为jar
+2. 在插件中以provided的方式依赖这个jar（目的是为了骗过编译器）
+3. 在宿中打开UseHostClassIfNotFound
+
+回答者：@Coder
