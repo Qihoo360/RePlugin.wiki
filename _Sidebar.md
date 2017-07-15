@@ -15,6 +15,7 @@
 ### 其它话题（原理，参考等）
 * [[高级话题]]
 * [[参考信息]]
+* [[局限和未来大计划]]
 * [使用RePlugin的APP](https://github.com/Qihoo360/RePlugin/blob/master/README_CN.md#已接入replugin的应用)
 
 ### 有问题？想贡献？
