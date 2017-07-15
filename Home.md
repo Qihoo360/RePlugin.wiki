@@ -8,7 +8,40 @@ RePlugin是一套完整的、稳定的、适合全面使用的，占坑类插件
 * **占坑类**：以稳定为前提的Manifest占坑思路
 * **插件化方案**：基于Android原生API和语言来开发，充分利用原生特性
 
-## 最新版本：[[2.1.5 (2017.07.14)|发行版本]]
+## 最新版本：
+
+您可以[[点击此处查看《发行版本》日志|发行版本]]
+
+<table align="center">
+    <tr align="center">
+        <td>Project</td>
+        <td>Version</td>
+    </tr>
+    <tr align="center">
+	    <td>replugin-host-lib</td>
+	    <td><a href="../发行版本#replugin-host-lib">2.1.5 (2017.07.14)</a></td>
+    </tr>
+    <tr align="center">
+	    <td>replugin-host-gradle</td>
+	    <td><a href="../发行版本#replugin-host-gradle">2.1.5 (2017.07.14)</a></td></a>
+    </tr>
+    <tr align="center">
+	    <td>replugin-plugin-lib</td>
+	    <td><a href="../发行版本#replugin-plugin-lib">2.1.5 (2017.07.14)</a></td>
+    </tr>
+    <tr align="center">
+	    <td>replugin-plugin-gradle</td>
+	    <td><a href="../发行版本#replugin-plugin-gradle">2.1.5 (2017.07.14)</a></td>
+    </tr>
+    <tr align="center">
+	    <td>replugin-plugin-gradle</td>
+	    <td><a href="../发行版本#replugin-plugin-gradle">2.1.5 (2017.07.14)</a></td>
+    </tr>
+    <tr align="center">
+	    <td>RePlugin Sample</td>
+	    <td><a href="../发行版本#replugin-sample">2017.07.14</a></td>
+    </tr>
+</table>
 
 ## 接下来你要做的
 
