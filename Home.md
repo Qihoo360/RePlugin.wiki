@@ -43,10 +43,6 @@ RePlugin是一套完整的、稳定的、适合全面使用的，占坑类插件
 	    <td><a href="../发行版本#replugin-plugin-gradle">2.1.5 (2017.07.14)</a></td>
     </tr>
     <tr align="center">
-	    <td>replugin-plugin-gradle</td>
-	    <td><a href="../发行版本#replugin-plugin-gradle">2.1.5 (2017.07.14)</a></td>
-    </tr>
-    <tr align="center">
 	    <td>RePlugin Sample</td>
 	    <td><a href="../发行版本#replugin-sample">2017.07.14</a></td>
     </tr>
