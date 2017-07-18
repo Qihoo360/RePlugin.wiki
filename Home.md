@@ -8,31 +8,45 @@ RePlugin是一套完整的、稳定的、适合全面使用的，占坑类插件
 * **占坑类**：以稳定为前提的Manifest占坑思路
 * **插件化方案**：基于Android原生API和语言来开发，充分利用原生特性
 
-## 最牛的效果是什么样的？
-
-我们曾在GMTC上展示，RePlugin是可以跑起来“桌面”插件的：
-
-<p align="center">
-  <a href="https://github.com/Qihoo360/RePlugin/wiki">
-    <img alt="RePlugin Framework" src="https://github.com/Qihoo360/RePlugin/wiki/img/LauncherPlugin.jpg" height="500" />
-  </a>
-</p>
-
-仅从这张图可以看到：
-
-* 支持桌面所有特性
-* 完美支持TaskAffinity（卫士、桌面和美化手机，在不同的Task里）
-* 完美支持多进程坑位（“美化手机”为单独的进程，因为耗资源）
-* 各Activity的标题和Logo可以自定义
-
-换言之，和单品的效果几乎一样。
-
 ## 接下来你要做的
 
 * 心动了吗？让我们[[开始插件化之旅|快速上手]]吧！
+* 需要了解更多玩法？可以来[[详细教程]]看看吧！
 * 很好奇？那就看看[[我们的原理|高级话题]]吧！
-* 需要更多理由才能使用？这里是[[使用RePlugin的APP]]！
-* 想要直接使用？查看[[API文档]]！
+* 需要更多理由才能使用？这里是[使用RePlugin的APP](https://github.com/Qihoo360/RePlugin/blob/master/README_CN.md#已接入replugin的应用)
+* 想要直接使用？查看[[API文档]]
+* 有哪些大神为RePlugin做出杰出贡献？[[《RePlugin 金牌贡献榜》|金牌贡献者]]为您揭晓！
+
+## 最新版本：
+
+您可以[[点击此处查看《发行版本》日志|发行版本]]
+
+<table align="center">
+    <tr align="center">
+        <td>Project</td>
+        <td>Version</td>
+    </tr>
+    <tr align="center">
+	    <td>replugin-host-lib</td>
+	    <td><a href="./发行版本#replugin-host-lib">2.1.5 (2017.07.14)</a></td>
+    </tr>
+    <tr align="center">
+	    <td>replugin-host-gradle</td>
+	    <td><a href="./发行版本#replugin-host-gradle">2.1.5 (2017.07.14)</a></td></a>
+    </tr>
+    <tr align="center">
+	    <td>replugin-plugin-lib</td>
+	    <td><a href="./发行版本#replugin-plugin-lib">2.1.5 (2017.07.14)</a></td>
+    </tr>
+    <tr align="center">
+	    <td>replugin-plugin-gradle</td>
+	    <td><a href="./发行版本#replugin-plugin-gradle">2.1.5 (2017.07.14)</a></td>
+    </tr>
+    <tr align="center">
+	    <td>RePlugin Sample</td>
+	    <td><a href="./发行版本#replugin-sample">2017.07.14</a></td>
+    </tr>
+</table>
 
 ## 我们是怎么实现的
 
@@ -44,7 +58,7 @@ RePlugin是一套完整的、稳定的、适合全面使用的，占坑类插件
 
 > 因为时间关系，剖析类文章我们会陆续提供，敬请期待。
 
-有关技术原理上的实现，请[[点击这里阅读《RePlugin的原理》|RePlugin的原理]]。
+有关技术原理上的实现，请[[点击这里阅读《RePlugin的原理》|高级话题]]。
 
  
 ## 愿景
