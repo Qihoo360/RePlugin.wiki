@@ -184,6 +184,16 @@ A：支持。我们有几个插件在用。除此之外，我们的Sample工程�
 
 回答者 : @志鹏-深圳
 
+### Q : 插件中使用mutidex分包时的注意点？
+**A : 可能遇到情况如下：**
+
+* **无法启动插件activity**：log提示java.lang.NoClassDefFoundError: com.qihoo360.replugin.Entry$1
+> 原因： 插件过大，导致使用了mutidex的处理，而RePlugin的包恰好被分在class2.dex，然后就抛出找不到replugin的类，导致插件加载失败
+> 
+> 解决方案：1.插件的代码尽量小，尽量保证在一个dex中；2.可以在gradle中，指定replugin插件库的类分配在主dex中。
+
+回答者 : @小志
+
 ## 已经不再出现的问题
 
 随着时间的推移，有些FAQ已经不再适用，或已有更详细的描述。以下仅供您参考。
