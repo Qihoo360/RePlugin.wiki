@@ -163,8 +163,9 @@ A：这个问题问得很好。很多人都有这个疑惑——“*为什么你
 **A : 场景如下：**
 
 插件中只希望通过provided方式引入rxjava库，然而在插件依赖的某第三方库中依赖了rxjava，而该第三方库又无法修改，这时可以通过如下方式解决：
-1.可以给dependencies统一制定transitive为false 或单独制定某依赖项的transitive为false
-2.手动将未加入的依赖添加至dependencies
+
+* 在dependencies统一指定transitive为false 或单独指定某依赖项的transitive为false
+* 手动将未加入的依赖添加至dependencies
 > transitive用于自动处理子依赖项。默认为true，gradle自动添加子依赖项，形成一个多层树形结构；设置为false，则需要手动添加每个依赖项。
 
 回答者 : @小志
