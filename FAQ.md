@@ -141,6 +141,27 @@ A：这个问题问得很好。很多人都有这个疑惑——“*为什么你
 
 回答者：@张炅轩
 
+### Q : 插件中使用透明主题的注意点？
+**A : 如下：**
+
+* **透明样式目前不能结合 AppCompact 使用；如果要使用透明样式，插件 manifest 中必须声明为以下四种主题之一：**
+
+```java
+/**
+     * 手动判断主题是否是透明主题
+     */
+    public static boolean isTranslucentTheme(int theme) {
+        return theme == android.R.style.Theme_Translucent
+                || theme == android.R.style.Theme_Dialog
+                || theme == android.R.style.Theme_Translucent_NoTitleBar
+                || theme == android.R.style.Theme_Translucent_NoTitleBar_Fullscreen;
+    }
+```
+> 原因： 由于 AppCompat 没有默认的透明主题，所以 HOST 中没有 AppCompat 的透明坑位。
+> 计划：支持起来太过于复杂，暂不提供。
+
+回答者 : @胡俊杰
+
 ### Q：Clone了项目后如何使用本地的Gradle插件而不是使用jcenter托管的呢
 **A：需要遵循这两个步骤：**
 1. 首先你需要将host-gradle/plugin-gradle打开然后执行publishToMavenLocal来进行将你需要使用的插件发布到Maven本地仓库中
