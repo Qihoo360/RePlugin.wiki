@@ -114,22 +114,18 @@ A：这个问题问得很好。很多人都有这个疑惑——“*为什么你
 ## RePlugin 接入和类库开发解惑
 
 ### Q：java.lang.IllegalStateException: You need to use a Theme.AppCompat theme (or descendant) with this activity.
-**A：有两种方法如下：**
-* 在Mainifest中将主题定义到Activity上。这样可以应用到插件本身的样式[推荐]
-
-> 改了之后一定要删除宿主应用重新安装哟(因为很可能缓存原因让你还以为有问题)。~~~近期版本将解决“同版本覆盖”问题。~~~
-> 
-> 注：RePlugin 2.1.5版本已解决“同版本覆盖”问题，欢迎试用。
-
-*  在宿主的build.gradle中加入
+**A：请检查以下配置是否正确：**
+* 在插件 Mainifest 中，将主题声明为 AppCompat 类的主题（如 @style/Theme.AppCompat，也可以是自定义 AppCompat 主题）；
+* 在宿主的 build.gradle 中修改 replugin-host-gradle 配置如下：
 ```groovy
-	repluginHostConfig {
-		useAppCompat = true
-	}
+  apply plugin: 'replugin-host-gradle'
+  repluginHostConfig {
+    useAppCompat = true
+  }
 ```
-***注意一定要清空缓存 直接删除module下面的build文件夹***
+* 宿主和插件使用的 appcompat-v7 库版本要保持一致（因为内部用到了反射的方式来取 Theme 的 int 值，不同版本的 v7 库 int 值可能不一致）。
 
-回答者：@Coder
+回答者：@Coder，@胡俊杰
 
 ### Q: java.lang.ClassNotFoundException: Didn't find class "xxx.loader.p.ProviderN1"
 
