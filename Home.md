@@ -17,36 +17,13 @@ RePlugin是一套完整的、稳定的、适合全面使用的，占坑类插件
 * 想要直接使用？查看[[API文档]]
 * 有哪些大神为RePlugin做出杰出贡献？[[《RePlugin 金牌贡献榜》|金牌贡献者]]为您揭晓！
 
-## 最新版本：
+## 最新版本：2.1.6
 
-您可以[[点击此处查看《发行版本》日志|发行版本]]
+非常感谢这些 [contributors](https://github.com/Qihoo360/RePlugin/graphs/contributors)，共同完善RePlugin社区项目。
 
-<table align="center">
-    <tr align="center">
-        <td>Project</td>
-        <td>Version</td>
-    </tr>
-    <tr align="center">
-	    <td>replugin-host-lib</td>
-	    <td><a href="./发行版本#replugin-host-lib">2.1.6 (2017.07.20)</a></td>
-    </tr>
-    <tr align="center">
-	    <td>replugin-host-gradle</td>
-	    <td><a href="./发行版本#replugin-host-gradle">2.1.6 (2017.07.20)</a></td></a>
-    </tr>
-    <tr align="center">
-	    <td>replugin-plugin-lib</td>
-	    <td><a href="./发行版本#replugin-plugin-lib">2.1.6 (2017.07.20)</a></td>
-    </tr>
-    <tr align="center">
-	    <td>replugin-plugin-gradle</td>
-	    <td><a href="./发行版本#replugin-plugin-gradle">2.1.6 (2017.07.20)</a></td>
-    </tr>
-    <tr align="center">
-	    <td>RePlugin Sample</td>
-	    <td><a href="./发行版本#replugin-sample">2017.07.20</a></td>
-    </tr>
-</table>
+[若您想查看发布日志，请参见《RePlugin Releases》](https://github.com/Qihoo360/RePlugin/releases)
+
+[若您想查看Sample的修改情况，请参见《Sample History》](https://github.com/Qihoo360/RePlugin/commits/master/replugin-sample)
 
 ## 我们是怎么实现的
 
