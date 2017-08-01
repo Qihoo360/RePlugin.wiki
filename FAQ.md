@@ -4,7 +4,7 @@
 https://github.com/Qihoo360/RePlugin
 https://github.com/Qihoo360/RePlugin/wiki
 
-在此非常感谢RePlugin开源大家庭群中， @志鹏-深圳 @老王头 @Youloft-Coder @不知不觉 的热心贡献！
+在此非常感谢RePlugin开源大家庭群中， @osan @志鹏-深圳 @老王头 @Youloft-Coder @不知不觉 的热心贡献！
 
 模板：
 
