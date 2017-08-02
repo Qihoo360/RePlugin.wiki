@@ -228,7 +228,9 @@ A：支持。我们有几个插件在用。除此之外，我们的Sample工程�
 > 
 > 解决方案：1.插件的代码尽量小，尽量保证在一个dex中；2.可以在gradle中，指定replugin插件库的类分配在主dex中。
 
-回答者 : @小志
+还有一种可能，应该是插件被“分包”导致的问题，打包后虽然有主classes有找到com.qihoo360.replugin.Entry但还是报错，自己手动添加maindexlist.txt在里面添加com.qihoo360.replugin打包进去就好了，具体操作请参考http://blog.csdn.net/gaozhan_csdn/article/details/52024497
+
+回答者 : @小志 @T-BayMax
 
 ### Q : 多个插件希望使用相同的网络请求框架或其他有公共库时，最佳实践是？
 **A ：RePlugin团队提供了360手机卫士团队的实践思路作为参考**
