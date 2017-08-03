@@ -193,7 +193,9 @@ A：这个问题问得很好。很多人都有这个疑惑——“*为什么你
 * 编译错误：Error converting bytecode to dex:Cause: java.lang.RuntimeException: Exception parsing classes
 Caused by: com.android.dx.cf.iface.ParseException: class name (com/xxx/android/xxx/A) does not match path (com/xxx/android/xxx/a.class)
 >解决：这是因为jar混淆后类文件与类名大小写不一致，导致编译失败。与百度地图等大小写编译问题类似。解决方法是在混淆jar时，配置下混淆规则，来解决混淆后大小写不一致问题：
->######混淆时不使用大小写混合，混淆后的类名为小写(尤其windows用户，因为windows大小写不敏感)
+>
+>##混淆时不使用大小写混合，混淆后的类名为小写(尤其windows用户，因为windows大小写不敏感)
+>
 >-dontusemixedcaseclassnames
 
 回答者 : @osan
