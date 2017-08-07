@@ -202,15 +202,17 @@ Caused by: com.android.dx.cf.iface.ParseException: class name (com/xxx/android/x
 
 ### Q：如何解决webview加载asserts中的html等资源文件失败的问题？具体如：WebView.loadUrl("file:///android_asset/xxx.html")时提示：RR_FILE_NOT_FOUND
 A：
-1.前提：设置webview的允许使用File协议，使能访问asset加载本地的HTML等资源文件。
-即：WebView.getSettings().setAllowFileAccess(true)，不过会存在WebView跨源攻击问题，你可以做一些相关的安全策略，规避风险规避；
-2.采用插件化框架后后，WebView并不能保证一定能读取主程序和插件内的assets中html等资源文件，
-其中，Android API < 19 只能读取插件assets中的html文件，而在 Android API >= 19 只能读取主程序assets中的html文件。
-其具体原因是：在API 19开始，webview内核由WebKit过渡到了Chromium，
-其内部的getAssets方法的Context由mContext改成ApplicationContext。
+1.前提：设置webview的允许使用File协议，使能访问asset加载本地的HTML等资源文件。即：WebView.getSettings().setAllowFileAccess(true)，不过会存在WebView跨源攻击问题，你可以做一些相关的安全策略，规避风险规避；
+
+2.采用插件化框架后后，WebView并不能保证一定能读取主程序和插件内的assets中html等资源文件，其中，Android API < 19 只能读取插件assets中的html文件，而在 Android API >= 19 只能读取主程序assets中的html文件。
+
+其具体原因是：在API 19开始，webview内核由WebKit过渡到了Chromium，其内部的getAssets方法的Context由mContext改ApplicationContext。
+
 具体源码见：http://androidxref.com/5.0.0_r2/xref/external/chromium_org/content/public/android/java/src/org/chromium/content/browser/BrowserStartupController.java
+
 可以看到： Context appContext = mContext.getApplicationContext();
-问题解决方案：将assets中的html等文件提取拷贝到File System中（如插件的fils或者cache中），具体时机可以在webview插件初始化的时候或者在具体的loadurl之前完成即可。
+
+问题解决方案：**将assets中的html等文件提取拷贝到File System中（如插件的fils或者cache中）**，具体时机可以在webview插件初始化的时候或者在具体的loadurl之前完成即可。
 
 回答者：@SkyEric
 
