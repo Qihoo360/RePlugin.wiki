@@ -234,7 +234,7 @@ A：支持。我们有几个插件在用。除此之外，我们的Sample工程�
 
 回答者：@张炅轩
 
-Q：插件中共享宿主的DataBinding时的注意点？
+### Q：插件中共享宿主的DataBinding时的注意点？
 
 **A：**可能会有这种场景，例如当使用DataBindingUtil.inflate(LayoutInflater.from(pluginContext), R.layout.dialog_test, null, false)是 会报 view tag isn't correct on view:layout这个异常。
 
