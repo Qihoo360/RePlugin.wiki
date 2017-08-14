@@ -234,7 +234,7 @@ A：支持。我们有几个插件在用。除此之外，我们的Sample工程�
 
 回答者：@张炅轩
 
-### Q：插件中共享宿主的DataBinding时的注意点？
+### Q：插件中共享宿主的DataBinding库时的注意点？
 
 **A：**
 可能会有这种场景，例如当使用DataBindingUtil.inflate(LayoutInflater.from(pluginContext), R.layout.dialog_test, null, false)是 会报 view tag isn't correct on view:layout这个异常。
@@ -292,17 +292,10 @@ A：支持。我们有几个插件在用。除此之外，我们的Sample工程�
 随着时间的推移，有些FAQ已经不再适用，或已有更详细的描述。以下仅供您参考。
 
 ### Q：插件怎么与宿主之间代码共享
-A：由于独立ClassLoader的原因，本身是不支持不同ClassLoader之间共享代码的，但是RePlugin还是以另一种方式提供了这种可能，但也有一些限制
-
-~~先说限制：~~
-
-* ~~插件中不能有与宿主相同的类(Android系统的除外，但是Support包不算)~~
-
-> 注：插件和宿主应该可以有相同的类。只不过遵循“先插件后宿主”。RePlugin中的的replugin-plugin-lib和replugin-host-lib中有很多类，其包名和类名都相同（例如RePlugin类），目前没遇到问题。
-
-再说实现方式：
+**A：**
 1. 宿主中有相应的实现代码将其制作为jar
 2. 在插件中以provided的方式依赖这个jar（目的是为了骗过编译器）
 3. 在宿中打开UseHostClassIfNotFound
+> 注：插件和宿主应该可以有相同的类。只不过遵循“先插件后宿主”。
 
 回答者：@Coder
