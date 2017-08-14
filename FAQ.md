@@ -236,7 +236,8 @@ A：支持。我们有几个插件在用。除此之外，我们的Sample工程�
 
 ### Q：插件中共享宿主的DataBinding时的注意点？
 
-**A：**可能会有这种场景，例如当使用DataBindingUtil.inflate(LayoutInflater.from(pluginContext), R.layout.dialog_test, null, false)是 会报 view tag isn't correct on view:layout这个异常。
+**A：**
+可能会有这种场景，例如当使用DataBindingUtil.inflate(LayoutInflater.from(pluginContext), R.layout.dialog_test, null, false)是 会报 view tag isn't correct on view:layout这个异常。
 
 原因：android.databinding.DataBindingUtil是jar包的类，但它里面的静态变量 android.databinding.DataBinderMapper 是编译器生成，也就是说每个apk，会有一个DataBinderMapper。这个类保存的是生成类 XXXBinding 与 layout的关系。由于宿主是最开始加载，所以android.databinding.DataBindingUtil里面的是宿主的DataBinderMapper。
 
