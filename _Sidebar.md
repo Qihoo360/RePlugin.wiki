@@ -14,10 +14,10 @@
 * [发行版本](https://github.com/Qihoo360/RePlugin/releases)
 
 ### 其它话题（原理，参考等）
-* **[[金牌贡献者]]**
-* [[高级话题]]
+* **[[RePlugin原理剖析（推荐）|高级话题]]**
 * [[参考信息]]
 * [[局限和未来大计划]]
+* [[金牌贡献者]]
 * [使用RePlugin的APP](https://github.com/Qihoo360/RePlugin/blob/master/README_CN.md#已接入replugin的应用)
 
 ### 有问题？想贡献？
