@@ -314,7 +314,7 @@ configurations {
 all*.exclude group: 'com.android.support', module: 'support-v4'
 }
 
-另外，也可以借助打包工具来处理，可参照：https://github.com/lijunjieone/replugin-resolve-deps-conflict，同样可以解决此类问题。@lijunjie
+另外，也可以借助打包工具来处理，可参照：[replugin-resolve-deps-conflict](https://github.com/lijunjieone/replugin-resolve-deps-conflict)，同样可解决此类问题。@lijunjie
 
 
 错误2."Unable to instantiate fragment com.xx.TestFragment: make sure class name exists, is public, and has an empty constructor that is public"问题([#292](https://github.com/Qihoo360/RePlugin/issues/292))？
