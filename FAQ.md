@@ -304,7 +304,7 @@ A：支持。我们有几个插件在用。除此之外，我们的Sample工程�
 
 回答者：@Cundong
 
-### Q：使用Fargemnt常见问题处理？
+### Q：使用Fargemnt常见问题汇总？
 
 错误1.“Fragment cannot be cast to android.support.v4.app.Fragment”问题（[#378](https://github.com/Qihoo360/RePlugin/issues/378)、[#467](https://github.com/Qihoo360/RePlugin/issues/467)）？
 
