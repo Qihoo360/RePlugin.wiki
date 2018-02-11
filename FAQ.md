@@ -311,7 +311,7 @@ A：支持。我们有几个插件在用。除此之外，我们的Sample工程�
 A：该类问题主要是由于Fragment继承自android.support.v4.app.Fragment，若直接继承android.app.Fragment不会有该类问题，两者的使用以及区别不再赘述。
 插件内部出现该类问题，主要是由于在插件的dependencies中直接或间接引入不同版本的v4包，包括引入第三方库时，其依赖关系导致最终引入与该第三方库版本相对应的新v4包（尤其需要注意），最终导致与宿主host的v4包的版本发生冲突。
 
-具体解决
+具体解决：* 
 方式一：可以参照demo1。通过修改插件的build.gradle文件，以provided files('libs/fragment.jar')方式，骗过编译期。并借助Gradle 的exclude语法解决版本冲突，即：
 configurations {
 all*.exclude group: 'com.android.support', module: 'support-v4'
