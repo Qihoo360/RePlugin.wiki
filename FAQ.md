@@ -308,8 +308,9 @@ A：支持。我们有几个插件在用。除此之外，我们的Sample工程�
 
 错误1.“Fragment cannot be cast to android.support.v4.app.Fragment”问题（[#378](https://github.com/Qihoo360/RePlugin/issues/378)、[#467](https://github.com/Qihoo360/RePlugin/issues/467)）？
 
-A：该类问题主要是由于Fragment继承自android.support.v4.app.Fragment，若直接继承android.app.Fragment不会有该类问题，两者的使用以及区别不再赘述。插件内部出现该类问题，主要是由于插件的dependencies中直接引入的v4包的版本或者是第三方库间接依赖并最终引入了与该第三方库版本相对应的v4包（尤其需要注意的是，你引入的第三方库的版本，尽量与的不好发现），导致与宿主host的v4包的版本发生冲突。具体解决方式可以参照demo1。
-通过修改插件的build.gradle文件，以provided files('libs/fragment.jar')方式，骗过编译期。并借助Gradle 的exclude语法解决版本冲突，即：
+A：该类问题主要是由于Fragment继承自android.support.v4.app.Fragment，若直接继承android.app.Fragment不会有该类问题，两者的使用以及区别不再赘述。插件内部出现该类问题，主要是由于插件的dependencies中直接引入的v4包的版本或者是第三方库间接依赖并最终引入了与该第三方库版本相对应的v4包（尤其需要注意的是，你引入的第三方库的版本，尽量与的不好发现），导致与宿主host的v4包的版本发生冲突。
+
+具体解决方式可以参照demo1。通过修改插件的build.gradle文件，以provided files('libs/fragment.jar')方式，骗过编译期。并借助Gradle 的exclude语法解决版本冲突，即：
 configurations {
 all*.exclude group: 'com.android.support', module: 'support-v4'
 }
