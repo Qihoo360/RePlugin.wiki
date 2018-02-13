@@ -321,6 +321,8 @@ all*.exclude group: 'com.android.support', module: 'support-v4'
 
 方式二：也可以借助打包工具来处理，具体可参照：[replugin-resolve-deps-conflict](https://github.com/lijunjieone/replugin-resolve-deps-conflict)，同样可解决此类问题。@lijunjie
 
+另外，[如果存在通过provided方式引入的库，而在插件中第三方库存在依赖的问题，可参照解决](https://github.com/Qihoo360/RePlugin/wiki/FAQ#q--%E5%A6%82%E4%BD%95%E8%A7%A3%E5%86%B3%E6%8F%92%E4%BB%B6%E4%B8%AD%E5%8F%AA%E5%B8%8C%E6%9C%9B%E9%80%9A%E8%BF%87provided%E6%96%B9%E5%BC%8F%E5%BC%95%E5%85%A5%E7%9A%84%E5%BA%93%E5%8D%B4%E5%9C%A8%E6%8F%92%E4%BB%B6%E4%B8%AD%E5%85%B6%E4%BB%96%E7%AC%AC%E4%B8%89%E6%96%B9%E5%BA%93%E5%AD%98%E5%9C%A8%E4%BE%9D%E8%B5%96%E7%9A%84%E9%97%AE%E9%A2%98)
+
 
 
 错误2."Unable to instantiate fragment com.xx.TestFragment: make sure class name exists, is public, and has an empty constructor that is public"问题([#292](https://github.com/Qihoo360/RePlugin/issues/292))？
