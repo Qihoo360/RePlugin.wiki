@@ -314,6 +314,7 @@ A：该类问题主要是由于Fragment继承自android.support.v4.app.Fragment�
 具体解决：
 
 方式一：可以参照demo1。通过修改插件的build.gradle文件，以provided files('libs/fragment.jar')方式，骗过编译期，并借助Gradle 的exclude语法来解决版本冲突，移除support-v4，即：
+
 configurations {
 all*.exclude group: 'com.android.support', module: 'support-v4'
 }
