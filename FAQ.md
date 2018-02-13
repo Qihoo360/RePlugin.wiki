@@ -322,6 +322,7 @@ all*.exclude group: 'com.android.support', module: 'support-v4'
 方式二：也可以借助打包工具来处理，具体可参照：[replugin-resolve-deps-conflict](https://github.com/lijunjieone/replugin-resolve-deps-conflict)，同样可解决此类问题。@lijunjie
 
 
+
 错误2."Unable to instantiate fragment com.xx.TestFragment: make sure class name exists, is public, and has an empty constructor that is public"问题([#292](https://github.com/Qihoo360/RePlugin/issues/292))？
 
 A：该问题最可能的原因是由于自定义Fragment类缺少无参的public构造函数，其次看看是否由于混淆导致类名找不到。
