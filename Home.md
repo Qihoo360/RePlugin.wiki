@@ -17,7 +17,7 @@ RePlugin是一套完整的、稳定的、适合全面使用的，占坑类插件
 * 想要直接使用？查看[[API文档]]
 * 有哪些大神为RePlugin做出杰出贡献？[[《RePlugin 金牌贡献榜》|金牌贡献者]]为您揭晓！
 
-## 最新版本：2.2.2
+## 最新版本：2.2.4
 
 非常感谢这些 [contributors](https://github.com/Qihoo360/RePlugin/graphs/contributors)，共同完善RePlugin社区项目。
 
