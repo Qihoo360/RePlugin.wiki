@@ -337,4 +337,24 @@ A：该问题最可能的原因是由于自定义Fragment类缺少无参的publi
 
 主要原因是为了适配 Android 8.1 及后续版本，我们从系统源码的角度来看一下这个问题：
 
+SQLiteOpenHelper#getWritetableDatabase()方法中，会调用
+SQLiteOpenHelper#getDatabaseLocked()方法：
+ ![](https://s33.postimg.cc/nt2qyq3pr/faq1.png)
+
+SQLiteOpenHelper#getDatabaseLocked()中有打开数据库文件的逻辑，这个逻辑，
+在Android 8.1中发生了变化，具体变化，可以通过源码来看：
+
+android-8.0.0_r36：
+https://android.googlesource.com/platform/frameworks/base/+/android-8.0.0_r36/core/java/android/database/sqlite/SQLiteOpenHelper.java
+![](https://s33.postimg.cc/p84bngcin/faq2.png)
+
+android-8.1.0_r9：
+https://android.googlesource.com/platform/frameworks/base/+/android-8.1.0_r9/core/java/android/database/sqlite/SQLiteOpenHelper.java
+![](https://s33.postimg.cc/6312dmkz3/faq3.png)
+
+可以看到，Android 8.1中，增加了一次对mContext.getDatabasePath()的使用。
+而，如果当前传入的Context是插件上下文，真正实现逻辑位于RePlugin源码中PluginContext类，其内部对getDatabasePath()方法做了重写，重写后的逻辑就是：不再返回原数据库目录，而是返回一个自定义的拼接后的路径（如：plugins_v3_data），导致上述系统源码找不到数据库，因此也就不再创建文件了，插件创建数据库时，直接抛异常了。
+
+为了适配 Android 8.1 这一改动，该方法不再重写，因此，需要各插件之间约定数据库名字，防止出现重名数据库的情况。
+
 回答者：@Cundong
