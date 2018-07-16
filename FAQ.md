@@ -331,3 +331,10 @@ A：该问题最可能的原因是由于自定义Fragment类缺少无参的publi
 另外，不建议通过静态的方式添加fragment，即使用<fragment>标签的方式。提倡通过动态方式添加fragment，即使用add的方式动态添加。
 
 回答者：@SkyEric
+
+### Q : [PluginContext ](https://github.com/Qihoo360/RePlugin/blob/53a39d4396c38cde0cd9f60f04c2ca08db3aaffb/replugin-host-library/replugin-host-lib/src/main/java/com/qihoo360/loader2/PluginContext.java)中，为何删除了对getDatabasePath()方法的重写？
+**A : 这个问题比较复杂，需要详细介绍一下。**
+
+主要原因是为了适配 Android 8.1 及后续版本，我们从系统源码的角度来看一下这个问题：
+
+回答者：@Cundong
