@@ -23,7 +23,7 @@ RePlugin是一套完整的、稳定的、适合全面使用的，占坑类插件
 
 使用地址：[360移动开发者中心-RePlugin插件管理](https://dc.360.cn/)
 
-## 最新版本：2.2.4
+## 最新版本：2.3.0
 
 非常感谢这些 [contributors](https://github.com/Qihoo360/RePlugin/graphs/contributors)，共同完善RePlugin社区项目。
 
