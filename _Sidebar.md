@@ -4,7 +4,7 @@
 * [[宿主调试]]
 * [[插件调试]]
 * [示例代码](https://github.com/Qihoo360/RePlugin/blob/master/replugin-sample)
-* **官方QQ群：653205923**
+* **官方QQ群：653205923（已满）**
 * **官方QQ群2：589652294**
 
 ### [[详细教程]]
